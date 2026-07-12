@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "title": "오픈소스 라이선스 탐정단 사건 기록",
+  "disclaimer": "학습용 요약이며 실제 법률 자문을 대신하지 않습니다.",
+  "license_cards": [
+    {
+      "name": "MIT",
+      "family": "Permissive",
+      "signal": "허용 범위가 넓지만 저작권·허가 고지는 남긴다.",
+      "checkpoint": "배포물 또는 소프트웨어의 실질적 부분에 라이선스 고지가 포함됐는가?"
+    },
+    {
+      "name": "Apache-2.0",
+      "family": "Permissive + Patent",
+      "signal": "고지, 변경 표시, NOTICE와 특허 조항을 함께 살핀다.",
+      "checkpoint": "원본 NOTICE가 있다면 읽을 수 있는 형태로 귀속 고지를 전달했는가?"
+    },
+    {
+      "name": "BSD-3-Clause",
+      "family": "Permissive",
+      "signal": "저작권 고지와 함께 이름을 홍보에 무단 사용하지 않는다.",
+      "checkpoint": "프로젝트·기여자 이름으로 제품이 보증받는 것처럼 표현하지 않았는가?"
+    },
+    {
+      "name": "GPL-3.0",
+      "family": "Strong copyleft",
+      "signal": "파생 프로그램을 배포할 때 대응 소스와 같은 라이선스 의무를 검토한다.",
+      "checkpoint": "바이너리를 받은 사람이 대응 소스와 라이선스 권리를 함께 받을 수 있는가?"
+    },
+    {
+      "name": "LGPL-3.0",
+      "family": "Library copyleft",
+      "signal": "라이브러리 자체의 자유와 사용자가 교체·재링크할 수 있는 가능성을 지킨다.",
+      "checkpoint": "LGPL 라이브러리 수정분과 재링크에 필요한 수단을 적절히 제공하는가?"
+    },
+    {
+      "name": "AGPL-3.0",
+      "family": "Network copyleft",
+      "signal": "수정 프로그램을 네트워크로 이용하게 하는 경우의 소스 제공 조항을 확인한다.",
+      "checkpoint": "원격 사용자가 실행 중인 수정 버전의 대응 소스에 접근할 수 있는가?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "case-mit-notice",
+      "case_no": 1,
+      "title": "사라진 봉투 속 고지문",
+      "scenario": "팀이 MIT 라이선스 코드의 핵심 모듈을 상용 데스크톱 앱에 포함했습니다. 소스 저장소에는 원문이 있지만, 고객에게 전달하는 설치 패키지에는 어떤 고지도 없습니다. 출시 직전 가장 적절한 조치는 무엇일까요?",
+      "license": "MIT",
+      "category": "notice",
+      "difficulty": "초급",
+      "options": [
+        "상용 제품이므로 MIT 코드를 사용했다는 사실을 숨긴다.",
+        "배포물에 원 저작권 고지와 MIT 허가문을 포함한다.",
+        "코드 일부를 수정했으므로 모든 고지를 삭제한다.",
+        "앱 전체 소스 코드를 반드시 공개한다."
+      ],
+      "answer": "배포물에 원 저작권 고지와 MIT 허가문을 포함한다.",
+      "explanation": "MIT는 상용 이용과 수정·재배포를 넓게 허용하지만, 소프트웨어의 복제물 또는 실질적 부분에 저작권 고지와 허가문을 포함하도록 요구합니다.",
+      "field_note": "허용적 라이선스는 ‘아무 조건도 없음’이 아니라 ‘적은 조건을 정확히 지킴’에 가깝습니다.",
+      "source_label": "Open Source Initiative · MIT License",
+      "source_url": "https://opensource.org/license/mit"
+    },
+    {
+      "id": "case-apache-notice",
+      "case_no": 2,
+      "title": "NOTICE 파일의 지문",
+      "scenario": "Apache-2.0 프로젝트를 수정해 사내 배포 도구로 판매하려 합니다. 원 프로젝트에는 NOTICE 파일이 있고 여러 소스 파일을 변경했습니다. 출시 체크리스트에 무엇을 넣어야 할까요?",
+      "license": "Apache-2.0",
+      "category": "notice",
+      "difficulty": "중급",
+      "options": [
+        "변경 사실을 표시하고 필요한 라이선스·NOTICE 귀속 정보를 유지한다.",
+        "Apache 재단의 공식 인증 제품이라고 광고한다.",
+        "NOTICE를 삭제하고 회사 저작권만 표시한다.",
+        "수정 여부와 관계없이 아무 문서도 제공하지 않는다."
+      ],
+      "answer": "변경 사실을 표시하고 필요한 라이선스·NOTICE 귀속 정보를 유지한다.",
+      "explanation": "Apache-2.0 재배포에서는 라이선스 사본, 관련 고지, 변경 파일의 수정 사실을 확인하고 원본 NOTICE가 있다면 요구 범위에 맞게 귀속 정보를 전달해야 합니다.",
+      "field_note": "Apache-2.0은 명시적 특허 조항도 포함하므로 단순히 MIT와 같다고 취급하면 안 됩니다.",
+      "source_label": "Apache Software Foundation · Apache License 2.0",
+      "source_url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    {
+      "id": "case-bsd-endorsement",
+      "case_no": 3,
+      "title": "수상한 추천 문구",
+      "scenario": "BSD-3-Clause 라이브러리를 사용한 앱의 광고 문구에 ‘원 프로젝트 개발진이 추천한 제품’이라고 쓰려 합니다. 실제 추천이나 허락은 받지 않았습니다. 올바른 판단은 무엇일까요?",
+      "license": "BSD-3-Clause",
+      "category": "community",
+      "difficulty": "초급",
+      "options": [
+        "오픈소스이므로 기여자 이름을 홍보에 자유롭게 사용한다.",
+        "추천 문구를 빼고 필요한 저작권·라이선스 고지를 유지한다.",
+        "라이브러리 이름만 바꾸면 추천 문구를 유지해도 된다.",
+        "광고 대신 앱 시작 화면에 같은 문구를 넣는다."
+      ],
+      "answer": "추천 문구를 빼고 필요한 저작권·라이선스 고지를 유지한다.",
+      "explanation": "BSD-3-Clause의 비보증 조항은 사전 서면 허락 없이 저작권자나 기여자의 이름을 파생 제품의 보증·홍보에 사용하는 것을 제한합니다.",
+      "field_note": "코드를 쓸 권리와 프로젝트의 명성·브랜드를 빌릴 권리는 서로 다른 문제입니다.",
+      "source_label": "Open Source Initiative · BSD 3-Clause",
+      "source_url": "https://opensource.org/license/bsd-3-clause"
+    },
+    {
+      "id": "case-gpl-binary",
+      "case_no": 4,
+      "title": "바이너리만 남은 배포 현장",
+      "scenario": "GPL-3.0 명령줄 도구를 수정한 뒤 고객에게 실행 파일만 전달하려 합니다. 수정 버전은 고객 환경에 배포됩니다. 가장 중요한 조치는 무엇일까요?",
+      "license": "GPL-3.0",
+      "category": "copyleft",
+      "difficulty": "중급",
+      "options": [
+        "실행 파일만 주고 역공학을 금지한다.",
+        "대응 소스를 제공할 수 있게 하고 GPL 권리와 고지를 함께 전달한다.",
+        "파일 이름을 바꾸면 GPL 의무가 사라진다.",
+        "고객 수가 적으므로 라이선스를 무시한다."
+      ],
+      "answer": "대응 소스를 제공할 수 있게 하고 GPL 권리와 고지를 함께 전달한다.",
+      "explanation": "GPL 프로그램의 수정 바이너리를 배포한다면 수령자가 대응 소스를 얻고 GPL이 보장하는 권리를 행사할 수 있도록 배포 조건을 갖춰야 합니다.",
+      "field_note": "‘내부 사용’과 외부 고객에게 전달하는 ‘배포’를 구분하는 것이 사건 해결의 첫 단서입니다.",
+      "source_label": "GNU · GPL 3.0 License",
+      "source_url": "https://www.gnu.org/licenses/gpl-3.0.html"
+    },
+    {
+      "id": "case-lgpl-linking",
+      "case_no": 5,
+      "title": "교체할 수 없는 라이브러리",
+      "scenario": "독점 애플리케이션이 LGPL-3.0 라이브러리를 동적으로 연결합니다. 팀은 라이브러리를 수정했고 사용자가 다른 호환 버전으로 교체하지 못하도록 패키징했습니다. 어떤 대응이 적절할까요?",
+      "license": "LGPL-3.0",
+      "category": "copyleft",
+      "difficulty": "고급",
+      "options": [
+        "동적 연결이면 아무 의무도 없으므로 그대로 출시한다.",
+        "LGPL 부분의 소스·수정분과 재링크 또는 교체 가능성을 보장하도록 배포를 정비한다.",
+        "독점 앱 전체를 무조건 퍼블릭 도메인으로 전환한다.",
+        "라이브러리 확장자만 변경한다."
+      ],
+      "answer": "LGPL 부분의 소스·수정분과 재링크 또는 교체 가능성을 보장하도록 배포를 정비한다.",
+      "explanation": "LGPL은 독점 프로그램과의 사용을 허용할 수 있지만, 라이브러리 자체의 수정분과 사용자가 수정 라이브러리로 교체·재링크할 수 있는 조건을 세심하게 확인해야 합니다.",
+      "field_note": "링크 방식만 외우기보다 사용자가 LGPL 라이브러리에 대해 실제로 어떤 자유를 갖는지 확인하세요.",
+      "source_label": "GNU · LGPL 3.0 License",
+      "source_url": "https://www.gnu.org/licenses/lgpl-3.0.html"
+    },
+    {
+      "id": "case-agpl-network",
+      "case_no": 6,
+      "title": "네트워크 너머의 소스",
+      "scenario": "AGPL-3.0 웹 서비스를 크게 수정해 SaaS로 운영합니다. 실행 파일을 고객에게 직접 전달하지는 않지만, 사용자는 네트워크로 수정 프로그램과 상호작용합니다. 무엇을 확인해야 할까요?",
+      "license": "AGPL-3.0",
+      "category": "copyleft",
+      "difficulty": "고급",
+      "options": [
+        "다운로드 배포가 없으므로 소스 관련 조항은 전혀 보지 않는다.",
+        "원격 사용자가 실행 중인 수정 버전의 대응 소스를 받을 수 있는 경로를 제공한다.",
+        "서비스 URL을 비공개로 만들면 모든 의무가 사라진다.",
+        "서버 운영비를 받지 않으면 자동으로 MIT가 된다."
+      ],
+      "answer": "원격 사용자가 실행 중인 수정 버전의 대응 소스를 받을 수 있는 경로를 제공한다.",
+      "explanation": "AGPL-3.0에는 수정 프로그램과 네트워크로 상호작용하는 사용자에게 해당 버전의 대응 소스를 제공하는 조항이 있어 SaaS 시나리오에서도 검토가 필요합니다.",
+      "field_note": "GPL과 AGPL의 차이를 만드는 핵심 단서는 ‘원격 네트워크 상호작용’입니다.",
+      "source_label": "GNU · AGPL 3.0 License",
+      "source_url": "https://www.gnu.org/licenses/agpl-3.0.html"
+    },
+    {
+      "id": "case-no-license",
+      "case_no": 7,
+      "title": "라이선스가 없는 공개 저장소",
+      "scenario": "GitHub에서 유용한 코드를 찾았지만 LICENSE 파일도, 헤더 고지도, 사용 조건도 없습니다. 저장소가 공개되어 있다는 이유만으로 제품에 복사하려 합니다. 가장 안전한 판단은 무엇일까요?",
+      "license": "No license",
+      "category": "risk",
+      "difficulty": "초급",
+      "options": [
+        "공개 저장소는 자동으로 오픈소스이므로 복사한다.",
+        "사용 허락이 명확하지 않으므로 권리자에게 확인하거나 대체 코드를 찾는다.",
+        "별이 100개 이상이면 자유 이용이 가능하다.",
+        "README가 있으면 MIT로 간주한다."
+      ],
+      "answer": "사용 허락이 명확하지 않으므로 권리자에게 확인하거나 대체 코드를 찾는다.",
+      "explanation": "코드가 공개적으로 보이는 것과 오픈소스 라이선스로 이용 허락을 받은 것은 다릅니다. 명시적 라이선스가 없다면 일반적인 저작권 제한을 전제로 확인해야 합니다.",
+      "field_note": "‘public repository’는 공개 열람 상태이고, ‘open source’는 라이선스가 부여한 권리의 문제입니다.",
+      "source_label": "GitHub Docs · Licensing a repository",
+      "source_url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository"
+    },
+    {
+      "id": "case-cc-by-nc",
+      "case_no": 8,
+      "title": "데이터셋의 NC 경고",
+      "scenario": "CC BY-NC 4.0으로 공개된 이미지 데이터셋을 유료 추천 서비스의 핵심 학습 데이터로 사용하려 합니다. 출시 전에 어떤 결정을 내려야 할까요?",
+      "license": "CC BY-NC-4.0",
+      "category": "risk",
+      "difficulty": "중급",
+      "options": [
+        "출처만 쓰면 모든 상업적 이용이 허용된다.",
+        "비상업 조건과 사용 맥락을 검토하고 별도 허락이나 대체 데이터를 확보한다.",
+        "AI 학습은 언제나 저작권과 무관하므로 바로 사용한다.",
+        "데이터 파일명을 변경해 NC 조건을 제거한다."
+      ],
+      "answer": "비상업 조건과 사용 맥락을 검토하고 별도 허락이나 대체 데이터를 확보한다.",
+      "explanation": "CC BY-NC는 저작자 표시만 요구하는 라이선스가 아닙니다. 비상업 조건이 있으므로 유료 서비스 사용은 사실관계와 허락 범위를 따로 검토해야 합니다.",
+      "field_note": "소프트웨어 라이선스와 콘텐츠·데이터 라이선스를 같은 체크리스트로 처리하지 마세요.",
+      "source_label": "Creative Commons · CC BY-NC 4.0",
+      "source_url": "https://creativecommons.org/licenses/by-nc/4.0/deed.ko"
+    },
+    {
+      "id": "case-attribution-fork",
+      "case_no": 9,
+      "title": "포크에서 지워진 이름",
+      "scenario": "팀원이 MIT 프로젝트를 포크하면서 원 저작권자를 모두 지우고 회사 이름만 남겼습니다. 기능은 크게 개선됐고 새 코드도 많습니다. 커뮤니티와 라이선스를 모두 존중하는 조치는 무엇일까요?",
+      "license": "MIT",
+      "category": "community",
+      "difficulty": "중급",
+      "options": [
+        "수정량이 많으므로 원 고지는 필요 없다.",
+        "원 저작권·라이선스 고지를 복원하고 회사의 변경 기여를 별도로 표시한다.",
+        "포크 저장소를 비공개로 전환하면 과거 고지가 자동 복구된다.",
+        "커밋 기록만 남아 있으면 배포물의 고지는 삭제해도 된다."
+      ],
+      "answer": "원 저작권·라이선스 고지를 복원하고 회사의 변경 기여를 별도로 표시한다.",
+      "explanation": "새로운 기여에 회사 저작권을 표시할 수 있어도 기존 MIT 코드의 저작권 고지와 허가문을 없애는 근거가 되지는 않습니다.",
+      "field_note": "좋은 포크는 원 기여의 계보를 지우지 않고 새 기여가 어디서 시작됐는지 투명하게 보여 줍니다.",
+      "source_label": "Open Source Initiative · MIT License",
+      "source_url": "https://opensource.org/license/mit"
+    },
+    {
+      "id": "case-release-gate",
+      "case_no": 10,
+      "title": "출시 게이트의 마지막 단서",
+      "scenario": "제품은 80개의 오픈소스 의존성을 사용합니다. 지난 업데이트에서 한 패키지의 라이선스가 바뀌었지만 팀은 예전 스프레드시트만 믿고 출시하려 합니다. 재발을 줄이는 가장 좋은 절차는 무엇일까요?",
+      "license": "Mixed / SPDX",
+      "category": "notice",
+      "difficulty": "고급",
+      "options": [
+        "최초 조사 결과는 영원히 유효하므로 그대로 출시한다.",
+        "현재 버전 기준 SBOM·SPDX 식별자·고지와 의무를 갱신하고 출시 게이트에서 검토한다.",
+        "의존성 이름을 난독화해 라이선스 변경을 숨긴다.",
+        "패키지 수가 많으면 모든 의무가 면제된다."
+      ],
+      "answer": "현재 버전 기준 SBOM·SPDX 식별자·고지와 의무를 갱신하고 출시 게이트에서 검토한다.",
+      "explanation": "라이선스와 의존성은 버전별로 달라질 수 있습니다. 현재 구성의 SBOM, 표준 식별자, 고지·소스 제공 의무를 릴리스 과정에서 반복 확인해야 합니다.",
+      "field_note": "컴플라이언스는 한 번 작성하는 문서가 아니라 의존성 변경과 함께 갱신되는 프로세스입니다.",
+      "source_label": "SPDX · Specifications",
+      "source_url": "https://spdx.dev/use/specifications/"
+    }
+  ]
+}
