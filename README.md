@@ -104,6 +104,7 @@ Streamlit은 라디오 버튼, 슬라이더, 메뉴 같은 위젯을 조작할 �
 ```text
 oss-license-detective/
 ├─ app.py                       # Streamlit 메인 실행 파일
+├─ SUBMISSION.md                # 최종 과제 제출 주소와 상태
 ├─ data/quiz.json               # 10개 사건, 라이선스 카드, 공식 근거
 ├─ src/
 │  ├─ auth.py                   # 해시 기반 데모 인증
@@ -132,10 +133,11 @@ python -m pytest -q
 
 ## 과제 제출 준비
 
+- [최종 제출 정보](SUBMISSION.md)
 - [노션 요구사항 대응표](docs/ASSIGNMENT_CHECKLIST.md)
 - [데모 영상 촬영 대본과 체크리스트](docs/DEMO_SCRIPT.md)
 - GitHub 저장소: <https://github.com/ahnharam/oss-license-detective>
-- YouTube 일부 공개 링크: 촬영·업로드 후 KLAS에 제출
+- YouTube 일부 공개 링크: <https://youtu.be/wt5jfglwSH0>
 
 ## 참고한 공식 자료
 
